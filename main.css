@@ -1,0 +1,104 @@
+/* Базовые стили пергамента для главной страницы */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #e6d5b8;
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(255, 248, 231, 0.4), rgba(168, 137, 94, 0.45)),
+        repeating-linear-gradient(0deg, rgba(139, 90, 43, 0.03) 0px, rgba(139, 90, 43, 0.03) 1px, transparent 1px, transparent 24px),
+        repeating-linear-gradient(90deg, rgba(139, 90, 43, 0.03) 0px, rgba(139, 90, 43, 0.03) 1px, transparent 1px, transparent 24px);
+    color: #3b2613;
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+    padding: 50px 30px;
+}
+
+/* Рамка по периметру экрана */
+.frame {
+    position: fixed;
+    inset: 16px;
+    border: 2px solid rgba(74, 46, 22, 0.6);
+    pointer-events: none;
+}
+
+.codex-container {
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+}
+
+/* Шапка главной страницы */
+.codex-header {
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: 2px solid #4a2e16;
+    padding-bottom: 20px;
+}
+
+.codex-header h1 {
+    font-size: 42px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.codex-header p {
+    font-family: 'Caveat', cursive;
+    font-size: 24px;
+    color: #5c3a1d;
+}
+
+/* Сетка карточек с чертежами */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+/* Оформление отдельной карточки чертежа */
+.card {
+    display: block;
+    background: rgba(244, 232, 209, 0.9);
+    border: 1.5px solid #4a2e16;
+    padding: 24px;
+    text-decoration: none;
+    color: #3b2613;
+    box-shadow: 4px 4px 0px rgba(74, 46, 22, 0.2);
+    transition: transform 0.2s, background 0.2s;
+}
+
+.card:hover:not(.locked) {
+    transform: translateY(-4px);
+    background: #f9f1e1;
+}
+
+.card .num {
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    color: #6b4220;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.card h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(74, 46, 22, 0.3);
+    padding-bottom: 6px;
+}
+
+.card p {
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+/* Стиль для заблокированной карточки в разработке */
+.card.locked {
+    opacity: 0.6;
+    border-style: dashed;
+    cursor: default;
+}

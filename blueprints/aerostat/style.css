@@ -1,0 +1,305 @@
+/* Базовые стили, фон старого пергамента и сетка чертежа */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #e6d5b8;
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(255, 248, 231, 0.4), rgba(168, 137, 94, 0.45)),
+        repeating-linear-gradient(0deg, rgba(139, 90, 43, 0.03) 0px, rgba(139, 90, 43, 0.03) 1px, transparent 1px, transparent 24px),
+        repeating-linear-gradient(90deg, rgba(139, 90, 43, 0.03) 0px, rgba(139, 90, 43, 0.03) 1px, transparent 1px, transparent 24px);
+    color: #3b2613;
+    font-family: 'Cormorant Garamond', serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    user-select: none;
+}
+
+/* Двойная декоративная рамка по периметру окна */
+.frame {
+    position: fixed;
+    inset: 16px;
+    border: 2px solid rgba(74, 46, 22, 0.6);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.frame::after {
+    content: '';
+    position: fixed;
+    inset: 22px;
+    border: 1px dashed rgba(74, 46, 22, 0.4);
+}
+
+/* Заголовок чертежа и подзаголовок */
+header {
+    position: fixed;
+    top: 32px;
+    left: 40px;
+    z-index: 20;
+    max-width: 420px;
+    pointer-events: none;
+}
+
+h1 {
+    font-size: 28px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #4a2e16;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    font-family: 'Caveat', cursive;
+    font-size: 21px;
+    color: #5c3a1d;
+    line-height: 1.2;
+}
+
+/* Размеры 3D-холста и курсоры перетаскивания */
+#canvas-container {
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+}
+
+#canvas-container:active {
+    cursor: grabbing;
+}
+
+/* Круглые кликабельные выноски (I, II, III, IV) на модели */
+.hotspot {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    background: #f4e8d1;
+    border: 2px solid #3b2613;
+    border-radius: 50%;
+    color: #3b2613;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: bold;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(59, 38, 19, 0.3);
+    z-index: 15;
+}
+
+.hotspot:hover, .hotspot.active {
+    background: #3b2613;
+    color: #f4e8d1;
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+/* Карточка с текстом и заметками справа */
+.info-panel {
+    position: fixed;
+    right: 40px;
+    top: 32px;
+    width: 320px;
+    background: rgba(244, 232, 209, 0.92);
+    border: 1.5px solid #4a2e16;
+    padding: 18px 20px;
+    z-index: 20;
+    box-shadow: 4px 4px 0px rgba(74, 46, 22, 0.2);
+}
+
+.info-panel h2 {
+    font-size: 20px;
+    border-bottom: 1px solid rgba(74, 46, 22, 0.4);
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+}
+
+.info-panel p {
+    font-size: 16px;
+    line-height: 1.45;
+    margin-bottom: 10px;
+}
+
+.spec-note {
+    font-family: 'Caveat', cursive;
+    font-size: 19px;
+    color: #6b4220;
+    background: rgba(139, 90, 43, 0.08);
+    padding: 6px 10px;
+    border-left: 2px solid #6b4220;
+}
+
+/* Нижняя панель выбора ракурса */
+.controls {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 20;
+    background: rgba(244, 232, 209, 0.9);
+    padding: 8px 14px;
+    border: 1px solid #4a2e16;
+}
+
+.controls button {
+    background: transparent;
+    border: 1px solid #4a2e16;
+    color: #3b2613;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.controls button:hover, .controls button.active {
+    background: #3b2613;
+    color: #f4e8d1;
+}
+
+/* Кнопка возврата в оглавление */
+.back-btn {
+    position: fixed;
+    top: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(244, 232, 209, 0.92);
+    border: 1.5px solid #4a2e16;
+    color: #3b2613;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 6px 16px;
+    z-index: 25;
+    transition: 0.2s;
+}
+
+.back-btn:hover {
+    background: #3b2613;
+    color: #f4e8d1;
+}
+
+/* Адаптация интерфейса под мобильные экраны (ПК версия не затрагивается) */
+@media (max-width: 768px) {
+    
+    /* Уменьшаем отступы декоративной рамки по краям */
+    .frame {
+        inset: 8px;
+    }
+    .frame::after {
+        inset: 12px;
+    }
+
+    /* Кнопка возврата в левый верхний угол */
+    .back-btn {
+        top: 16px;
+        left: 16px;
+        transform: none;
+        font-size: 13px;
+        padding: 5px 10px;
+    }
+
+    /* Компактный заголовок сверху, убираем длинную подсказку */
+    header {
+        top: 52px;
+        left: 16px;
+        right: 16px;
+        max-width: none;
+    }
+    h1 {
+        font-size: 19px;
+        letter-spacing: 1px;
+        padding-bottom: 2px;
+        margin-bottom: 0;
+    }
+    .subtitle {
+        display: none;
+    }
+
+    /* Переносим карточку описания вниз над кнопками, чтобы центр экрана был свободен */
+    .info-panel {
+        top: auto;
+        bottom: 88px;
+        left: 14px;
+        right: 14px;
+        width: auto;
+        padding: 10px 12px;
+        max-height: 23vh;
+        overflow-y: auto;
+    }
+    .info-panel h2 {
+        font-size: 16px;
+        margin-bottom: 4px;
+        padding-bottom: 4px;
+    }
+    .info-panel p {
+        font-size: 13px;
+        line-height: 1.35;
+        margin-bottom: 6px;
+    }
+    .spec-note {
+        font-size: 15px;
+        padding: 4px 8px;
+    }
+
+    /* Выравниваем нижние кнопки в два аккуратных ряда без обрезания по краям */
+    .controls {
+        bottom: 14px;
+        left: 14px;
+        right: 14px;
+        transform: none;
+        width: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        padding: 6px;
+    }
+    .controls button {
+        font-size: 12px;
+        padding: 5px 8px;
+    }
+}
+
+/* Заголовок карточки с кнопкой сворачивания */
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.panel-header h2 {
+    margin-bottom: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.toggle-icon {
+    font-size: 13px;
+    color: #4a2e16;
+    transition: transform 0.25s ease;
+    margin-left: 10px;
+}
+
+.panel-body {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(74, 46, 22, 0.4);
+}
+
+/* Свёрнутое состояние карточки */
+.info-panel.collapsed .panel-body {
+    display: none;
+}
+
+.info-panel.collapsed .toggle-icon {
+    transform: rotate(180deg);
+}
